@@ -303,6 +303,7 @@
 
         let currentUser = "";
         let finalPairs = {};
+        let isUnlocked = false; // 🔒 Перемикач для блокування входу до кінця таймера
 
         // Захищений генератор випадкових чисел
         function mulberry32(a) {
@@ -357,6 +358,18 @@
 
             const diff = targetDate - now;
 
+            // Якщо час вийшов (або менше/дорівнює нулю)
+            if (diff <= 0) {
+                isUnlocked = true;
+                document.getElementById("d").innerText = "00";
+                document.getElementById("h").innerText = "00";
+                document.getElementById("m").innerText = "00";
+                document.getElementById("s").innerText = "00";
+                return;
+            }
+
+            isUnlocked = false; // Поки таймер йде — вхід заблоковано
+
             const days = Math.floor(diff / (1000 * 60 * 60 * 24));
             const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
             const minutes = Math.floor((diff / 1000 / 60) % 60);
@@ -372,6 +385,12 @@
 
         // 🔑 Логіка входу
         function login() {
+            // Перевіряємо, чи закінчився таймер
+            if (!isUnlocked) {
+                alert("⏳ Ще зарано! Таймер ще не закінчився, зачекай на настання свята.");
+                return;
+            }
+
             const inputVal = document.getElementById("username").value.trim();
             if (!participants.includes(inputVal)) {
                 alert("Такого нікнейму немає у списку!");
