@@ -3,198 +3,182 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Таємний Санта — Вибір Картки 🎅</title>
+    <title>Таємний Санта</title>
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
         body {
-            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-            color: #fff;
-            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background-color: #0f172a;
+            color: #ffffff;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            min-height: 100vh;
+            margin: 0;
             padding: 20px;
         }
-
-        h1 {
-            margin-bottom: 10px;
+        .container {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
             text-align: center;
-            font-size: 2rem;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
-        }
-
-        p.subtitle {
-            margin-bottom: 30px;
-            color: #ccc;
-            text-align: center;
-        }
-
-        .cards-container {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
             max-width: 400px;
             width: 100%;
         }
-
-        .card {
-            background: linear-gradient(145deg, #e63946, #b71c1c);
-            border: 3px solid #ffd700;
-            border-radius: 15px;
-            height: 180px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-8px) scale(1.03);
-            box-shadow: 0 12px 25px rgba(255, 215, 0, 0.3);
-        }
-
-        .card-icon {
-            font-size: 3rem;
-            margin-bottom: 10px;
-        }
-
-        .card-title {
-            font-weight: bold;
-            font-size: 1.1rem;
-            letter-spacing: 1px;
-        }
-
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.85);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.4s ease;
-            padding: 20px;
-        }
-
-        .modal-overlay.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .modal-card {
-            background: #1e1e24;
-            border: 2px solid #ffd700;
-            border-radius: 20px;
-            padding: 40px 30px;
-            text-align: center;
-            max-width: 350px;
-            width: 100%;
-            transform: scale(0.7) rotateY(90deg);
-            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-        }
-
-        .modal-overlay.active .modal-card {
-            transform: scale(1) rotateY(0deg);
-        }
-
-        .result-title {
-            font-size: 1.2rem;
-            color: #aaa;
+        input {
+            padding: 10px;
+            width: 80%;
+            border-radius: 6px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: #fff;
+            font-size: 16px;
             margin-bottom: 15px;
+            text-align: center;
         }
-
-        .result-name {
-            font-size: 2.5rem;
-            color: #ffd700;
-            font-weight: bold;
-            margin-bottom: 25px;
-            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
-        }
-
-        .close-btn {
-            background: #e63946;
+        button {
+            padding: 10px 20px;
+            background: #3b82f6;
             color: white;
             border: none;
-            padding: 12px 25px;
-            border-radius: 10px;
-            font-weight: bold;
+            border-radius: 6px;
+            font-size: 16px;
             cursor: pointer;
-            font-size: 1rem;
-            transition: background 0.2s;
+            font-weight: bold;
         }
-
-        .close-btn:hover {
-            background: #c1121f;
+        button:hover {
+            background: #2563eb;
+        }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .card {
+            background: #334155;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .card:hover {
+            background: #475569;
+            transform: scale(1.05);
+        }
+        .hidden {
+            display: none;
+        }
+        #result {
+            font-size: 22px;
+            margin-top: 20px;
+            color: #4ade80;
+            font-weight: bold;
+        }
+        #roulette-box {
+            font-size: 32px;
+            color: #facc15;
+            margin: 20px 0;
+            font-weight: bold;
+            min-height: 45px;
         }
     </style>
 </head>
 <body>
 
-    <h1>Таємний Санта 🎁</h1>
-    <p class="subtitle">Обери одну картку наосліп!</p>
+    <div class="container">
+        <h2>🎁 Таємний Санта</h2>
+        
+        <!-- Крок 1: Введення ніку -->
+        <div id="step-login">
+            <p>Введи свій точний нікнейм:</p>
+            <input type="text" id="username" placeholder="Наприклад: M1nzor1">
+            <br>
+            <button onclick="startDraw()">Увійти в гру</button>
+        </div>
 
-    <!-- 4 Картки -->
-    <div class="cards-container">
-        <div class="card" onclick="openCard(0)">
-            <div class="card-icon">🎁</div>
-            <div class="card-title">КАРТА 1</div>
+        <!-- Крок 2: Вибір картки -->
+        <div id="step-cards" class="hidden">
+            <p id="welcome-text"></p>
+            <p>Вибери одну з 4 карток:</p>
+            <div class="cards-grid">
+                <div class="card" onclick="pickCard()">? 1</div>
+                <div class="card" onclick="pickCard()">? 2</div>
+                <div class="card" onclick="pickCard()">? 3</div>
+                <div class="card" onclick="pickCard()">? 4</div>
+            </div>
         </div>
-        <div class="card" onclick="openCard(1)">
-            <div class="card-icon">🎄</div>
-            <div class="card-title">КАРТА 2</div>
-        </div>
-        <div class="card" onclick="openCard(2)">
-            <div class="card-icon">⭐</div>
-            <div class="card-title">КАРТА 3</div>
-        </div>
-        <div class="card" onclick="openCard(3)">
-            <div class="card-icon">❄️</div>
-            <div class="card-title">КАРТА 4</div>
-        </div>
-    </div>
 
-    <!-- Вікно з результатом -->
-    <div class="modal-overlay" id="modal">
-        <div class="modal-card">
-            <div class="result-title">Твій підопічний:</div>
-            <div class="result-name" id="targetName">---</div>
-            <button class="close-btn" onclick="closeModal()">Зрозуміло!</button>
+        <!-- Крок 3: Анімація рулетки -->
+        <div id="step-roulette" class="hidden">
+            <p>Рулетка обирає тобі людину...</p>
+            <div id="roulette-box">...</div>
+        </div>
+
+        <!-- Крок 4: Результат -->
+        <div id="step-result" class="hidden">
+            <div id="result"></div>
         </div>
     </div>
 
     <script>
-        // Чітко зафіксований список імен по порядку карток
-        const fixedNames = ["Вася", "Петя", "Артем", "Тимофій"];
+        // Твої учасники у рандомному порядку
+        const allParticipants = ["Hero2x8camo", "???", "Darik", "M1nzor1"];
+        let currentUser = "";
 
-        function openCard(cardIndex) {
-            const modal = document.getElementById('modal');
-            const nameContainer = document.getElementById('targetName');
+        function startDraw() {
+            const inputVal = document.getElementById("username").value.trim();
             
-            // Береться точне ім'я за індексом карти
-            nameContainer.innerText = fixedNames[cardIndex];
-            
-            modal.classList.add('active');
+            if (!allParticipants.includes(inputVal)) {
+                alert("Такого нікнейму немає у списку учасників! Введи точнісінько як у списку.");
+                return;
+            }
+
+            currentUser = inputVal;
+            document.getElementById("step-login").classList.add("hidden");
+            document.getElementById("step-cards").classList.remove("hidden");
+            document.getElementById("welcome-text").innerText = `Привіт, ${currentUser}!`;
         }
 
-        function closeModal() {
-            const modal = document.getElementById('modal');
-            modal.classList.remove('active');
+        function pickCard() {
+            // Ховаємо картки і показуємо екран рулетки
+            document.getElementById("step-cards").classList.add("hidden");
+            document.getElementById("step-roulette").classList.remove("hidden");
+
+            // Фільтруємо список: прибираємо поточного користувача
+            let availableTargets = allParticipants.filter(name => name !== currentUser);
+
+            let rouletteBox = document.getElementById("roulette-box");
+            let counter = 0;
+            
+            // Ефект крутіння барабана (швидка зміна імен протягом 2 секунд)
+            let spinInterval = setInterval(() => {
+                let randomName = availableTargets[Math.floor(Math.random() * availableTargets.length)];
+                rouletteBox.innerText = randomName;
+                counter++;
+
+                if (counter > 15) { // Зупиняється приблизно через 2 секунди
+                    clearInterval(spinInterval);
+
+                    // Остаточний вибір (гарантовано не ти сам)
+                    const finalTarget = availableTargets[Math.floor(Math.random() * availableTargets.length)];
+
+                    // Переходимо до фіналу
+                    document.getElementById("step-roulette").classList.add("hidden");
+                    document.getElementById("step-result").classList.remove("hidden");
+                    
+                    document.getElementById("result").innerHTML = `🎉 Твій підопічний:<br><span style="font-size: 28px; color: #facc15;">${finalTarget}</span><br><span style="font-size: 14px; color: #94a3b8; font-weight: normal; margin-top: 10px; display:inline-block;">Зроби подарунок анонімно! 🤫</span>`;
+                }
+            }, 120);
         }
     </script>
+
 </body>
+</html>
 </html>
