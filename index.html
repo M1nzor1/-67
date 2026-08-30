@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Таємний Санта</title>
+    <title>Таємний Санта 🎄</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
-            background-color: #0f172a;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at top, #1e293b 0%, #0f172a 60%, #020617 100%);
             color: #ffffff;
             display: flex;
             flex-direction: column;
@@ -16,83 +16,178 @@
             min-height: 100vh;
             margin: 0;
             padding: 20px;
+            position: relative;
+            overflow: hidden;
         }
+
+        /* ❄️ Ефект падаючого снігу */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                radial-gradient(4px 4px at 100px 50px, rgba(255,255,255,0.8), transparent),
+                radial-gradient(6px 6px at 200px 150px, rgba(255,255,255,0.6), transparent),
+                radial-gradient(3px 3px at 300px 250px, rgba(255,255,255,0.9), transparent),
+                radial-gradient(5px 5px at 400px 350px, rgba(255,255,255,0.7), transparent),
+                radial-gradient(4px 4px at 500px 100px, rgba(255,255,255,0.8), transparent);
+            background-size: 650px 650px;
+            animation: snow 12s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes snow {
+            0% { background-position: 0 0; }
+            100% { background-position: 50px 650px; }
+        }
+
+        /* 🎄 Головна картка */
         .container {
-            background: #1e293b;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 35px 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.6), 0 0 20px rgba(220, 38, 38, 0.2);
+            border: 2px solid rgba(239, 68, 68, 0.4);
             text-align: center;
             max-width: 400px;
             width: 100%;
+            position: relative;
+            z-index: 2;
+            box-sizing: border-box;
         }
+
+        /* Гірлянда зверху */
+        .garland {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 20px;
+            letter-spacing: 6px;
+            user-select: none;
+        }
+
+        h2 {
+            margin-top: 10px;
+            font-size: 28px;
+            color: #ef4444;
+            text-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #cbd5e1;
+            font-size: 15px;
+        }
+
         input {
-            padding: 10px;
+            padding: 12px;
             width: 80%;
-            border-radius: 6px;
-            border: 1px solid #475569;
+            border-radius: 10px;
+            border: 2px solid #475569;
             background: #0f172a;
             color: #fff;
             font-size: 16px;
-            margin-bottom: 15px;
+            margin-bottom: 18px;
             text-align: center;
+            transition: all 0.3s;
+            outline: none;
         }
+
+        input:focus {
+            border-color: #ef4444;
+            box-shadow: 0 0 12px rgba(239, 68, 68, 0.4);
+        }
+
         button {
-            padding: 10px 20px;
-            background: #3b82f6;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
             color: white;
             border: none;
-            border-radius: 6px;
+            border-radius: 10px;
             font-size: 16px;
             cursor: pointer;
             font-weight: bold;
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4);
+            transition: all 0.3s;
         }
+
         button:hover {
-            background: #2563eb;
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(220, 38, 38, 0.6);
         }
+
+        /* 🎁 Картки */
         .cards-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 15px;
             margin-top: 20px;
         }
+
         .card {
-            background: #334155;
-            height: 90px;
+            background: linear-gradient(145deg, #1e293b, #334155);
+            height: 95px;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            border-radius: 8px;
+            border-radius: 14px;
             cursor: pointer;
-            font-size: 20px;
+            font-size: 18px;
             font-weight: bold;
-            transition: 0.3s;
+            border: 2px solid rgba(255,255,255,0.1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
+
         .card:hover {
-            background: #475569;
-            transform: scale(1.05);
+            background: linear-gradient(145deg, #334155, #475569);
+            border-color: #f87171;
+            transform: scale(1.06) translateY(-4px);
+            box-shadow: 0 8px 20px rgba(248, 113, 113, 0.3);
         }
+
+        .card-icon {
+            font-size: 26px;
+            margin-bottom: 4px;
+        }
+
         .hidden {
             display: none;
         }
+
         #result {
             font-size: 22px;
             margin-top: 20px;
             color: #4ade80;
             font-weight: bold;
+            line-height: 1.5;
         }
+
         #roulette-box {
             font-size: 32px;
             color: #facc15;
             margin: 20px 0;
             font-weight: bold;
             min-height: 45px;
+            text-shadow: 0 0 15px rgba(250, 204, 21, 0.5);
+        }
+
+        #welcome-text {
+            color: #fca5a5;
+            font-weight: bold;
+            font-size: 18px;
         }
     </style>
 </head>
 <body>
 
     <div class="container">
+        <div class="garland">🔴🟢🟡🔵🔴</div>
         <h2>🎁 Таємний Санта</h2>
         
         <!-- Крок 1: Введення ніку -->
@@ -108,10 +203,10 @@
             <p id="welcome-text"></p>
             <p>Вибери одну з 4 карток:</p>
             <div class="cards-grid">
-                <div class="card" onclick="pickCard()">? 1</div>
-                <div class="card" onclick="pickCard()">? 2</div>
-                <div class="card" onclick="pickCard()">? 3</div>
-                <div class="card" onclick="pickCard()">? 4</div>
+                <div class="card" onclick="pickCard()"><span class="card-icon">🎁</span> Картка 1</div>
+                <div class="card" onclick="pickCard()"><span class="card-icon">🎄</span> Картка 2</div>
+                <div class="card" onclick="pickCard()"><span class="card-icon">⭐</span> Картка 3</div>
+                <div class="card" onclick="pickCard()"><span class="card-icon">❄️</span> Картка 4</div>
             </div>
         </div>
 
@@ -198,7 +293,7 @@
                     document.getElementById("step-roulette").classList.add("hidden");
                     document.getElementById("step-result").classList.remove("hidden");
                     
-                    document.getElementById("result").innerHTML = `🎉 Твій підопічний:<br><span style="font-size: 28px; color: #facc15;">${finalTarget}</span><br><span style="font-size: 14px; color: #94a3b8; font-weight: normal; margin-top: 10px; display:inline-block;">Зроби подарунок анонімно! 🤫</span>`;
+                    document.getElementById("result").innerHTML = `🎉 Твій підопічний:<br><span style="font-size: 30px; color: #facc15; text-shadow: 0 0 10px rgba(250,204,21,0.4); display: inline-block; margin: 8px 0;">${finalTarget}</span><br><span style="font-size: 14px; color: #94a3b8; font-weight: normal; display:inline-block;">Зроби подарунок анонімно! 🤫🎄</span>`;
                 }
             }, 120);
         }
