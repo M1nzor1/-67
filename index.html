@@ -7,7 +7,7 @@
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: radial-gradient(circle at top, #1e293b 0%, #0f172a 60%, #020617 100%);
+            background: radial-gradient(circle at top, #0f172a 0%, #020617 100%);
             color: #ffffff;
             display: flex;
             flex-direction: column;
@@ -20,7 +20,7 @@
             overflow: hidden;
         }
 
-        /* ❄️ Ефект падаючого снігу */
+        /* ❄️ Сніг */
         body::before {
             content: '';
             position: absolute;
@@ -32,7 +32,7 @@
                 radial-gradient(5px 5px at 400px 350px, rgba(255,255,255,0.7), transparent),
                 radial-gradient(4px 4px at 500px 100px, rgba(255,255,255,0.8), transparent);
             background-size: 650px 650px;
-            animation: snow 12s linear infinite;
+            animation: snow 10s linear infinite;
             pointer-events: none;
             z-index: 1;
         }
@@ -44,53 +44,54 @@
 
         /* 🎄 Головна картка */
         .container {
-            background: rgba(30, 41, 59, 0.85);
-            backdrop-filter: blur(12px);
-            padding: 35px 25px;
-            border-radius: 20px;
-            box-shadow: 0 10px 35px rgba(0,0,0,0.6), 0 0 20px rgba(220, 38, 38, 0.2);
-            border: 2px solid rgba(239, 68, 68, 0.4);
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(16px);
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
             text-align: center;
             max-width: 400px;
             width: 100%;
             position: relative;
             z-index: 2;
             box-sizing: border-box;
+            border-top: 2px solid rgba(239, 68, 68, 0.5);
         }
 
-        /* Гірлянда зверху */
         .garland {
             position: absolute;
-            top: -12px;
+            top: -15px;
             left: 50%;
             transform: translateX(-50%);
-            font-size: 20px;
-            letter-spacing: 6px;
+            font-size: 24px;
+            letter-spacing: 8px;
             user-select: none;
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.4));
         }
 
         h2 {
             margin-top: 10px;
-            font-size: 28px;
-            color: #ef4444;
-            text-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
-            margin-bottom: 20px;
+            font-size: 32px;
+            color: #f87171;
+            text-shadow: 0 0 20px rgba(239, 68, 68, 0.6);
+            margin-bottom: 25px;
         }
 
         p {
-            color: #cbd5e1;
-            font-size: 15px;
+            color: #94a3b8;
+            font-size: 16px;
+            margin-bottom: 20px;
         }
 
         input {
-            padding: 12px;
-            width: 80%;
-            border-radius: 10px;
-            border: 2px solid #475569;
-            background: #0f172a;
+            padding: 14px;
+            width: 85%;
+            border-radius: 12px;
+            border: 2px solid #334155;
+            background: rgba(15, 23, 42, 0.8);
             color: #fff;
             font-size: 16px;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
             text-align: center;
             transition: all 0.3s;
             outline: none;
@@ -98,89 +99,73 @@
 
         input:focus {
             border-color: #ef4444;
-            box-shadow: 0 0 12px rgba(239, 68, 68, 0.4);
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+            background: rgba(15, 23, 42, 1);
         }
 
         button {
-            padding: 12px 24px;
-            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
             color: white;
             border: none;
-            border-radius: 10px;
-            font-size: 16px;
+            border-radius: 12px;
+            font-size: 18px;
             cursor: pointer;
             font-weight: bold;
-            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4);
-            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.4);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            width: 100%;
         }
 
         button:hover {
-            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(220, 38, 38, 0.6);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 25px rgba(220, 38, 38, 0.6);
+            background: linear-gradient(135deg, #f87171 0%, #dc2626 100%);
         }
 
-        /* 🎁 Картки */
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-            margin-top: 20px;
+        .magic-btn {
+            background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
         }
 
-        .card {
-            background: linear-gradient(145deg, #1e293b, #334155);
-            height: 95px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            border-radius: 14px;
-            cursor: pointer;
-            font-size: 18px;
-            font-weight: bold;
-            border: 2px solid rgba(255,255,255,0.1);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        .magic-btn:hover {
+            background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+            box-shadow: 0 12px 25px rgba(16, 185, 129, 0.6);
         }
 
-        .card:hover {
-            background: linear-gradient(145deg, #334155, #475569);
-            border-color: #f87171;
-            transform: scale(1.06) translateY(-4px);
-            box-shadow: 0 8px 20px rgba(248, 113, 113, 0.3);
-        }
-
-        .card-icon {
-            font-size: 26px;
-            margin-bottom: 4px;
-        }
-
-        .hidden {
-            display: none;
-        }
+        .hidden { display: none; }
 
         #result {
             font-size: 22px;
-            margin-top: 20px;
-            color: #4ade80;
-            font-weight: bold;
-            line-height: 1.5;
+            margin-top: 10px;
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        #final-name {
+            font-size: 36px;
+            color: #facc15;
+            text-shadow: 0 0 20px rgba(250,204,21,0.6);
+            display: inline-block;
+            margin: 15px 0;
+            font-weight: 900;
+            letter-spacing: 1px;
         }
 
         #roulette-box {
-            font-size: 32px;
-            color: #facc15;
-            margin: 20px 0;
+            font-size: 34px;
+            color: #94a3b8;
+            margin: 30px 0;
             font-weight: bold;
             min-height: 45px;
-            text-shadow: 0 0 15px rgba(250, 204, 21, 0.5);
+            filter: blur(1px);
+            transition: all 0.1s;
         }
 
         #welcome-text {
-            color: #fca5a5;
-            font-weight: bold;
-            font-size: 18px;
+            color: #f1f5f9;
+            font-size: 20px;
+            margin-bottom: 25px;
         }
     </style>
 </head>
@@ -192,50 +177,70 @@
         
         <!-- Крок 1: Введення ніку -->
         <div id="step-login">
-            <p>Введи свій точний нікнейм:</p>
-            <input type="text" id="username" placeholder="Наприклад: M1nzor1">
-            <br>
-            <button onclick="startDraw()">Увійти в гру</button>
+            <p>Введи свій точний нікнейм, щоб дізнатися, кому ти даруєш подарунок:</p>
+            <input type="text" id="username" placeholder="Твій нікнейм">
+            <button onclick="login()">Увійти</button>
         </div>
 
-        <!-- Крок 2: Вибір картки -->
-        <div id="step-cards" class="hidden">
-            <p id="welcome-text"></p>
-            <p>Вибери одну з 4 карток:</p>
-            <div class="cards-grid">
-                <div class="card" onclick="pickCard()"><span class="card-icon">🎁</span> Картка 1</div>
-                <div class="card" onclick="pickCard()"><span class="card-icon">🎄</span> Картка 2</div>
-                <div class="card" onclick="pickCard()"><span class="card-icon">⭐</span> Картка 3</div>
-                <div class="card" onclick="pickCard()"><span class="card-icon">❄️</span> Картка 4</div>
-            </div>
+        <!-- Крок 2: Одна кнопка -->
+        <div id="step-action" class="hidden">
+            <div id="welcome-text"></div>
+            <button class="magic-btn" onclick="startRoulette()">Дізнатися підопічного 🎄</button>
         </div>
 
         <!-- Крок 3: Анімація рулетки -->
         <div id="step-roulette" class="hidden">
-            <p>Рулетка обирає тобі людину...</p>
+            <p>Новорічна магія обирає...</p>
             <div id="roulette-box">...</div>
         </div>
 
         <!-- Крок 4: Результат -->
         <div id="step-result" class="hidden">
-            <div id="result"></div>
+            <div id="result">
+                🎉 Твоя ціль:<br>
+                <span id="final-name"></span><br>
+                <span style="font-size: 15px; color: #64748b;">Зроби подарунок анонімно! 🤫</span>
+            </div>
         </div>
     </div>
 
     <script>
+        // СПИСОК УЧАСНИКІВ (Вписуй сюди всіх)
         const participants = ["M1nzor1", "???", "Hero2x8camo", "Darik"];
         let currentUser = "";
+        let finalPairs = {};
 
-        // Функція для створення ідеального кола жеребкування без самовипадків і дублів
-        function generatePairs() {
+        // === ДЕТЕРМІНОВАНИЙ ГЕНЕРАТОР ===
+        // Це гарантує, що на всіх пристроях у світі згенерується ОДИН І ТОЙ САМИЙ ланцюжок.
+        // Ніхто не отримає двох Сант. Ти не знатимеш ланцюжок, доки не введеш імена.
+        // Щоб змінити ланцюжок на наступний рік — просто зміни цифру (SECRET_SEED).
+        const SECRET_SEED = 20241231; 
+
+        function mulberry32(a) {
+            return function() {
+              var t = a += 0x6D2B79F5;
+              t = Math.imul(t ^ t >>> 15, t | 1);
+              t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+              return ((t ^ t >>> 14) >>> 0) / 4294967296;
+            }
+        }
+
+        function generatePerfectPairs() {
+            const rng = mulberry32(SECRET_SEED);
             let receivers = [...participants];
-            let pairs = {};
             let success = false;
 
-            // Перемішуємо поки не утвориться правильне коло, де ніхто не випав сам собі
             while (!success) {
-                receivers.sort(() => Math.random() - 0.5);
+                // Fisher-Yates shuffle
+                let currentIndex = receivers.length, randomIndex;
+                while (currentIndex !== 0) {
+                    randomIndex = Math.floor(rng() * currentIndex);
+                    currentIndex--;
+                    [receivers[currentIndex], receivers[randomIndex]] = [receivers[randomIndex], receivers[currentIndex]];
+                }
+
                 success = true;
+                // Перевірка, щоб ніхто не витягнув сам себе
                 for (let i = 0; i < participants.length; i++) {
                     if (participants[i] === receivers[i]) {
                         success = false;
@@ -244,58 +249,53 @@
                 }
             }
 
+            let pairs = {};
             for (let i = 0; i < participants.length; i++) {
                 pairs[participants[i]] = receivers[i];
             }
             return pairs;
         }
 
-        // Зберігаємо пари в пам'яті браузера (щоб для кожного ніка результат був зафіксований)
-        let assignedPairs = JSON.parse(localStorage.getItem("santa_pairs"));
-        if (!assignedPairs) {
-            assignedPairs = generatePairs();
-            localStorage.setItem("santa_pairs", JSON.stringify(assignedPairs));
-        }
+        // Генеруємо пари одразу при завантаженні (однаково для всіх пристроїв)
+        finalPairs = generatePerfectPairs();
 
-        function startDraw() {
+        function login() {
             const inputVal = document.getElementById("username").value.trim();
             
             if (!participants.includes(inputVal)) {
-                alert("Такого нікнейму немає у списку учасників! Введи точнісінько як у списку.");
+                alert("Такого нікнейму немає у списку! Введи точнісінько як домовились (з великої літери тощо).");
                 return;
             }
 
             currentUser = inputVal;
             document.getElementById("step-login").classList.add("hidden");
-            document.getElementById("step-cards").classList.remove("hidden");
-            document.getElementById("welcome-text").innerText = `Привіт, ${currentUser}!`;
+            document.getElementById("step-action").classList.remove("hidden");
+            document.getElementById("welcome-text").innerHTML = `Привіт, <b>${currentUser}</b>! Готовий дізнатися?`;
         }
 
-        function pickCard() {
-            document.getElementById("step-cards").classList.add("hidden");
+        function startRoulette() {
+            document.getElementById("step-action").classList.add("hidden");
             document.getElementById("step-roulette").classList.remove("hidden");
 
             let rouletteBox = document.getElementById("roulette-box");
-            let counter = 0;
             let otherNames = participants.filter(n => n !== currentUser);
+            let counter = 0;
             
+            // Анімація перебору імен
             let spinInterval = setInterval(() => {
-                let randomName = otherNames[Math.floor(Math.random() * otherNames.length)];
-                rouletteBox.innerText = randomName;
+                rouletteBox.innerText = otherNames[Math.floor(Math.random() * otherNames.length)];
                 counter++;
 
-                if (counter > 15) {
+                if (counter > 20) { // Тривалість рулетки
                     clearInterval(spinInterval);
-
-                    // Беремо жорстко зафіксовану людину для цього юзера
-                    const finalTarget = assignedPairs[currentUser];
+                    
+                    const myTarget = finalPairs[currentUser];
 
                     document.getElementById("step-roulette").classList.add("hidden");
                     document.getElementById("step-result").classList.remove("hidden");
-                    
-                    document.getElementById("result").innerHTML = `🎉 Твій підопічний:<br><span style="font-size: 30px; color: #facc15; text-shadow: 0 0 10px rgba(250,204,21,0.4); display: inline-block; margin: 8px 0;">${finalTarget}</span><br><span style="font-size: 14px; color: #94a3b8; font-weight: normal; display:inline-block;">Зроби подарунок анонімно! 🤫🎄</span>`;
+                    document.getElementById("final-name").innerText = myTarget;
                 }
-            }, 120);
+            }, 100);
         }
     </script>
 
