@@ -128,14 +128,44 @@
     </div>
 
     <script>
-        // Твої учасники у рандомному порядку
-        const allParticipants = ["Hero2x8camo", "???", "Darik", "M1nzor1"];
+        const participants = ["M1nzor1", "???", "Hero2x8camo", "Darik"];
         let currentUser = "";
+
+        // Функція для створення ідеального кола жеребкування без самовипадків і дублів
+        function generatePairs() {
+            let receivers = [...participants];
+            let pairs = {};
+            let success = false;
+
+            // Перемішуємо поки не утвориться правильне коло, де ніхто не випав сам собі
+            while (!success) {
+                receivers.sort(() => Math.random() - 0.5);
+                success = true;
+                for (let i = 0; i < participants.length; i++) {
+                    if (participants[i] === receivers[i]) {
+                        success = false;
+                        break;
+                    }
+                }
+            }
+
+            for (let i = 0; i < participants.length; i++) {
+                pairs[participants[i]] = receivers[i];
+            }
+            return pairs;
+        }
+
+        // Зберігаємо пари в пам'яті браузера (щоб для кожного ніка результат був зафіксований)
+        let assignedPairs = JSON.parse(localStorage.getItem("santa_pairs"));
+        if (!assignedPairs) {
+            assignedPairs = generatePairs();
+            localStorage.setItem("santa_pairs", JSON.stringify(assignedPairs));
+        }
 
         function startDraw() {
             const inputVal = document.getElementById("username").value.trim();
             
-            if (!allParticipants.includes(inputVal)) {
+            if (!participants.includes(inputVal)) {
                 alert("Такого нікнейму немає у списку учасників! Введи точнісінько як у списку.");
                 return;
             }
@@ -147,29 +177,24 @@
         }
 
         function pickCard() {
-            // Ховаємо картки і показуємо екран рулетки
             document.getElementById("step-cards").classList.add("hidden");
             document.getElementById("step-roulette").classList.remove("hidden");
 
-            // Фільтруємо список: прибираємо поточного користувача
-            let availableTargets = allParticipants.filter(name => name !== currentUser);
-
             let rouletteBox = document.getElementById("roulette-box");
             let counter = 0;
+            let otherNames = participants.filter(n => n !== currentUser);
             
-            // Ефект крутіння барабана (швидка зміна імен протягом 2 секунд)
             let spinInterval = setInterval(() => {
-                let randomName = availableTargets[Math.floor(Math.random() * availableTargets.length)];
+                let randomName = otherNames[Math.floor(Math.random() * otherNames.length)];
                 rouletteBox.innerText = randomName;
                 counter++;
 
-                if (counter > 15) { // Зупиняється приблизно через 2 секунди
+                if (counter > 15) {
                     clearInterval(spinInterval);
 
-                    // Остаточний вибір (гарантовано не ти сам)
-                    const finalTarget = availableTargets[Math.floor(Math.random() * availableTargets.length)];
+                    // Беремо жорстко зафіксовану людину для цього юзера
+                    const finalTarget = assignedPairs[currentUser];
 
-                    // Переходимо до фіналу
                     document.getElementById("step-roulette").classList.add("hidden");
                     document.getElementById("step-result").classList.remove("hidden");
                     
@@ -180,5 +205,4 @@
     </script>
 
 </body>
-</html>
 </html>
