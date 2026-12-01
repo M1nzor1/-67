@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ТАЄМНИЙ САНТА // STEAM EDITION</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
         :root {
             --crimson: #ff2a55;
@@ -13,17 +14,16 @@
             --emerald: #00e68a;
             --emerald-glow: rgba(0, 230, 138, 0.45);
             --ice: #7dd3fc;
+            --ice-glow: rgba(125, 211, 252, 0.45);
             --bg-void: #050811;
             --panel-bg: rgba(11, 17, 32, 0.82);
             --panel-border: rgba(255, 255, 255, 0.09);
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
-            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Orbitron', sans-serif;
             background:
                 radial-gradient(ellipse at 50% -10%, rgba(255, 42, 85, 0.18), transparent 55%),
                 radial-gradient(ellipse at 85% 90%, rgba(0, 230, 138, 0.10), transparent 50%),
@@ -41,7 +41,6 @@
             overflow-x: hidden;
         }
 
-        /* Сітка на фоні для глибини */
         body::after {
             content: '';
             position: fixed;
@@ -56,7 +55,6 @@
             z-index: 0;
         }
 
-        /* Падаючий сніг */
         body::before {
             content: '';
             position: fixed;
@@ -78,7 +76,54 @@
             100% { transform: translate3d(35px, 640px, 0); }
         }
 
-        /* Головна панель */
+        #sound-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10;
+            width: 46px;
+            height: 46px;
+            padding: 0;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: none;
+            transition: all 0.25s ease;
+            backdrop-filter: blur(8px);
+        }
+
+        #sound-toggle:hover {
+            transform: translateY(-2px);
+            background: rgba(15, 23, 42, 0.95);
+            box-shadow: 0 0 16px var(--ice-glow);
+            border-color: var(--ice);
+        }
+
+        #sound-toggle svg {
+            width: 22px;
+            height: 22px;
+            fill: #64748b;
+            transition: fill 0.25s ease, filter 0.25s ease;
+        }
+
+        #sound-toggle.on {
+            border-color: rgba(125, 211, 252, 0.45);
+        }
+
+        #sound-toggle.on svg {
+            fill: var(--ice);
+            filter: drop-shadow(0 0 6px var(--ice-glow));
+        }
+
+        #icon-off { display: block; }
+        #icon-on { display: none; }
+        #sound-toggle.on #icon-off { display: none; }
+        #sound-toggle.on #icon-on { display: block; }
+
         .container {
             background: var(--panel-bg);
             backdrop-filter: blur(22px) saturate(140%);
@@ -97,7 +142,6 @@
             overflow: hidden;
         }
 
-        /* Неонова верхня лінія */
         .container::before {
             content: '';
             position: absolute;
@@ -135,14 +179,13 @@
             margin: 0 0 18px 0;
             font-size: 32px;
             font-weight: 900;
-            letter-spacing: 0.5px;
+            letter-spacing: 1px;
             background: linear-gradient(135deg, #ffffff 15%, #ff8fa3 55%, var(--gold) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             filter: drop-shadow(0 0 18px rgba(255, 42, 85, 0.35));
         }
 
-        /* Таймер до 28 грудня */
         .timer-wrap {
             background: rgba(3, 6, 15, 0.78);
             border: 1px solid rgba(255, 255, 255, 0.07);
@@ -218,6 +261,7 @@
             text-align: center;
             transition: all 0.25s ease;
             outline: none;
+            font-family: 'Orbitron', sans-serif;
         }
 
         input::placeholder {
@@ -244,6 +288,7 @@
             cursor: pointer;
             box-shadow: 0 10px 26px var(--crimson-glow);
             transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+            font-family: 'Orbitron', sans-serif;
         }
 
         button:hover {
@@ -332,7 +377,6 @@
             word-break: break-word;
         }
 
-        /* Змійка в адмінці */
         .admin-box {
             text-align: center;
         }
@@ -384,13 +428,26 @@
 </head>
 <body>
 
+    <!-- Закинь свій .mp3 файл поруч з index.html і вкажи його назву в src -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="theme.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="sound-toggle" type="button" title="Увімк / Вимк звук" aria-label="Увімк або вимк звук">
+        <svg id="icon-on" viewBox="0 0 24 24">
+            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"></path>
+        </svg>
+        <svg id="icon-off" viewBox="0 0 24 24">
+            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"></path>
+        </svg>
+    </button>
+
     <div class="container">
         <div class="badge-tag">STEAM EDITION // SECRET SANTA</div>
         <h2>Таємний Санта</h2>
 
-        <!-- Таймер до 28 грудня -->
         <div class="timer-wrap">
-            <div class="timer-caption">До відкриття доступу · 28 грудня</div>
+            <div class="timer-caption">До відкриття доступу · 1 грудня, 15:13</div>
             <div class="timer-box">
                 <div class="timer-segment"><span id="d" class="timer-val">00</span><span class="timer-label">Днів</span></div>
                 <div class="timer-segment"><span id="h" class="timer-val">00</span><span class="timer-label">Год</span></div>
@@ -399,7 +456,6 @@
             </div>
         </div>
 
-        <!-- Крок 1: Логін -->
         <div id="step-login">
             <p>Введи свій точний нікнейм, щоб перевірити доступ та витягнути ціль:</p>
             <div class="input-group">
@@ -409,19 +465,16 @@
             <button class="admin-trigger" onclick="openAdminModal()">Панель Адміна</button>
         </div>
 
-        <!-- Крок 2: Дія -->
         <div id="step-action" class="hidden">
             <p id="welcome-text"></p>
             <button class="magic-btn" onclick="startRoulette()">Запустити рандомайзер</button>
         </div>
 
-        <!-- Крок 3: Рулетка -->
         <div id="step-roulette" class="hidden">
             <p>Підбираємо учасника...</p>
             <div id="roulette-box">...</div>
         </div>
 
-        <!-- Крок 4: Результат -->
         <div id="step-result" class="hidden">
             <div class="result-card">
                 <p style="margin-bottom: 4px; color: #cbd5e1; font-weight: 700;">Твій підопічний у Steam:</p>
@@ -430,15 +483,12 @@
             </div>
         </div>
 
-        <!-- Адмін-панель -->
         <div id="step-admin" class="hidden">
             <div class="admin-box">
                 <h3 style="color: var(--gold); margin: 0 0 8px 0; font-size: 20px;">Панель Адміна</h3>
                 <p style="font-size: 13px; margin-bottom: 10px;">Ланцюжок зашифровано. Таймер працює у штатному режимі.</p>
-
                 <div class="score-pill">Рахунок: <span id="score">0</span></div>
                 <canvas id="snake-canvas" width="200" height="200"></canvas>
-
                 <div class="snake-controls">
                     <div></div>
                     <button class="snake-btn" onclick="setDir('UP')">▲</button>
@@ -447,7 +497,6 @@
                     <button class="snake-btn" onclick="setDir('DOWN')">▼</button>
                     <button class="snake-btn" onclick="setDir('RIGHT')">►</button>
                 </div>
-
                 <button onclick="closeAdmin()" style="margin-top: 14px; background: rgba(30, 41, 59, 0.95); border: 1px solid rgba(255,255,255,0.12); box-shadow: none;">Назад</button>
             </div>
         </div>
@@ -456,11 +505,56 @@
     <script>
         const participants = ["Darik", "???", "Hero2X8camo", "M1nzor1"];
         const ADMIN_PASS = "1234";
-        const SECRET_SEED = 28122026;
-
+        const SECRET_SEED = 11220261513;
         let currentUser = "";
         let finalPairs = {};
         let isUnlocked = false;
+
+        const musicEl = document.getElementById("bg-music");
+        const soundToggleEl = document.getElementById("sound-toggle");
+        musicEl.volume = 0.35;
+
+        const savedPref = localStorage.getItem("secretSantaMusic");
+        let isSoundOn = savedPref === null ? true : savedPref === "true";
+
+        function syncSoundUI() {
+            soundToggleEl.classList.toggle("on", isSoundOn && !musicEl.paused);
+        }
+
+        function applySoundState(userTriggered = false) {
+            localStorage.setItem("secretSantaMusic", String(isSoundOn));
+            if (isSoundOn) {
+                const promise = musicEl.play();
+                if (promise && typeof promise.then === "function") {
+                    promise
+                        .then(() => syncSoundUI())
+                        .catch(() => {
+                            if (!userTriggered) {
+                                soundToggleEl.classList.remove("on");
+                            }
+                        });
+                } else {
+                    syncSoundUI();
+                }
+            } else {
+                musicEl.pause();
+                syncSoundUI();
+            }
+        }
+
+        soundToggleEl.addEventListener("click", (e) => {
+            e.stopPropagation();
+            isSoundOn = !isSoundOn;
+            applySoundState(true);
+        });
+
+        document.addEventListener("pointerdown", () => {
+            if (isSoundOn && musicEl.paused) {
+                applySoundState(true);
+            }
+        }, { once: true });
+
+        applySoundState(false);
 
         function mulberry32(a) {
             return function() {
@@ -502,11 +596,10 @@
 
         finalPairs = generatePairs();
 
-        // Таймер до 28 грудня
+        // Таймер до 1 грудня 2026, 15:13:00
         function updateTimer() {
             const now = new Date();
-            const currentYear = now.getFullYear();
-            let targetDate = new Date(currentYear, 11, 28, 0, 0, 0); // 28 грудня поточного року, 00:00:00
+            const targetDate = new Date(2026, 11, 1, 15, 13, 0);
 
             if (now >= targetDate) {
                 isUnlocked = true;
@@ -519,12 +612,10 @@
 
             isUnlocked = false;
             const diff = targetDate - now;
-
             const days = Math.floor(diff / (1000 * 60 * 60 * 24));
             const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
             const minutes = Math.floor((diff / 1000 / 60) % 60);
             const seconds = Math.floor((diff / 1000) % 60);
-
             document.getElementById("d").innerText = days < 10 ? "0" + days : days;
             document.getElementById("h").innerText = hours < 10 ? "0" + hours : hours;
             document.getElementById("m").innerText = minutes < 10 ? "0" + minutes : minutes;
@@ -535,16 +626,14 @@
 
         function login() {
             if (!isUnlocked) {
-                alert("Доступ відкриється лише після завершення таймера 28 грудня.");
+                alert("Доступ відкриється 1 грудня о 15:13.");
                 return;
             }
-
             const inputVal = document.getElementById("username").value.trim();
             if (!participants.includes(inputVal)) {
                 alert("Такого нікнейму немає у списку учасників.");
                 return;
             }
-
             currentUser = inputVal;
             document.getElementById("step-login").classList.add("hidden");
             document.getElementById("step-action").classList.remove("hidden");
@@ -554,15 +643,12 @@
         function startRoulette() {
             document.getElementById("step-action").classList.add("hidden");
             document.getElementById("step-roulette").classList.remove("hidden");
-
             const rouletteBox = document.getElementById("roulette-box");
             const otherNames = participants.filter(n => n !== currentUser);
             let counter = 0;
-
             const spinInterval = setInterval(() => {
                 rouletteBox.innerText = otherNames[Math.floor(Math.random() * otherNames.length)];
                 counter++;
-
                 if (counter > 22) {
                     clearInterval(spinInterval);
                     document.getElementById("step-roulette").classList.add("hidden");
@@ -589,9 +675,7 @@
             clearInterval(gameInterval);
         }
 
-        // Гра "Змійка"
         let canvas, ctx, snake, food, dir, score, gameInterval;
-
         function initSnake() {
             canvas = document.getElementById("snake-canvas");
             ctx = canvas.getContext("2d");
@@ -600,64 +684,45 @@
             dir = "RIGHT";
             score = 0;
             document.getElementById("score").innerText = score;
-
             if (gameInterval) clearInterval(gameInterval);
             gameInterval = setInterval(gameLoop, 120);
-
             document.removeEventListener("keydown", handleKey);
             document.addEventListener("keydown", handleKey);
         }
-
         function setDir(newDir) {
             if (newDir === "LEFT" && dir !== "RIGHT") dir = "LEFT";
             if (newDir === "UP" && dir !== "DOWN") dir = "UP";
             if (newDir === "RIGHT" && dir !== "LEFT") dir = "RIGHT";
             if (newDir === "DOWN" && dir !== "UP") dir = "DOWN";
         }
-
         function handleKey(e) {
             if (e.key === "ArrowLeft") setDir("LEFT");
             if (e.key === "ArrowUp") setDir("UP");
             if (e.key === "ArrowRight") setDir("RIGHT");
             if (e.key === "ArrowDown") setDir("DOWN");
         }
-
         function gameLoop() {
             let head = { ...snake[0] };
-
             if (dir === "LEFT") head.x -= 10;
             if (dir === "UP") head.y -= 10;
             if (dir === "RIGHT") head.x += 10;
             if (dir === "DOWN") head.y += 10;
-
-            if (
-                head.x < 0 || head.x >= 200 ||
-                head.y < 0 || head.y >= 200 ||
-                snake.some(seg => seg.x === head.x && seg.y === head.y)
-            ) {
+            if (head.x < 0 || head.x >= 200 || head.y < 0 || head.y >= 200 || snake.some(seg => seg.x === head.x && seg.y === head.y)) {
                 initSnake();
                 return;
             }
-
             snake.unshift(head);
-
             if (head.x === food.x && head.y === food.y) {
                 score += 10;
                 document.getElementById("score").innerText = score;
-                food = {
-                    x: Math.floor(Math.random() * 20) * 10,
-                    y: Math.floor(Math.random() * 20) * 10
-                };
+                food = { x: Math.floor(Math.random() * 20) * 10, y: Math.floor(Math.random() * 20) * 10 };
             } else {
                 snake.pop();
             }
-
             ctx.fillStyle = "#03060f";
             ctx.fillRect(0, 0, 200, 200);
-
             ctx.fillStyle = "#ff2a55";
             ctx.fillRect(food.x, food.y, 10, 10);
-
             ctx.fillStyle = "#00e68a";
             snake.forEach(seg => ctx.fillRect(seg.x, seg.y, 9, 9));
         }
