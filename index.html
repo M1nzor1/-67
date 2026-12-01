@@ -3,21 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Таємний Санта 🎄</title>
+    <title>ТАЄМНИЙ САНТА // STEAM EDITION</title>
     <style>
         :root {
-            --accent: #ef4444;
-            --accent-glow: rgba(239, 68, 68, 0.6);
-            --gold: #facc15;
-            --gold-glow: rgba(250, 204, 21, 0.5);
-            --bg-dark: #020617;
-            --card-bg: rgba(15, 23, 42, 0.75);
+            --crimson: #ff2a55;
+            --crimson-glow: rgba(255, 42, 85, 0.55);
+            --gold: #ffd13b;
+            --gold-glow: rgba(255, 209, 59, 0.45);
+            --emerald: #00e68a;
+            --emerald-glow: rgba(0, 230, 138, 0.45);
+            --ice: #7dd3fc;
+            --bg-void: #050811;
+            --panel-bg: rgba(11, 17, 32, 0.82);
+            --panel-border: rgba(255, 255, 255, 0.09);
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background: radial-gradient(circle at top, #0f172a 0%, #020617 100%);
-            color: #ffffff;
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background:
+                radial-gradient(ellipse at 50% -10%, rgba(255, 42, 85, 0.18), transparent 55%),
+                radial-gradient(ellipse at 85% 90%, rgba(0, 230, 138, 0.10), transparent 50%),
+                radial-gradient(ellipse at 15% 85%, rgba(125, 211, 252, 0.10), transparent 50%),
+                linear-gradient(180deg, #070b16 0%, #03050a 100%);
+            color: #f8fafc;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -29,290 +41,434 @@
             overflow-x: hidden;
         }
 
-        /* ❄️ Снігопад */
+        /* Сітка на фоні для глибини */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 36px 36px;
+            mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+            -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Падаючий сніг */
         body::before {
             content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background-image: 
-                radial-gradient(4px 4px at 100px 50px, rgba(255,255,255,0.8), transparent),
-                radial-gradient(6px 6px at 200px 150px, rgba(255,255,255,0.6), transparent),
-                radial-gradient(3px 3px at 300px 250px, rgba(255,255,255,0.9), transparent),
-                radial-gradient(5px 5px at 400px 350px, rgba(255,255,255,0.7), transparent);
-            background-size: 650px 650px;
-            animation: snow 10s linear infinite;
+            position: fixed;
+            inset: -100% 0 0 0;
+            background-image:
+                radial-gradient(3px 3px at 80px 40px, rgba(255, 255, 255, 0.85), transparent),
+                radial-gradient(5px 5px at 210px 140px, rgba(125, 211, 252, 0.65), transparent),
+                radial-gradient(2.5px 2.5px at 340px 260px, rgba(255, 255, 255, 0.9), transparent),
+                radial-gradient(4px 4px at 470px 90px, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(3.5px 3.5px at 590px 320px, rgba(255, 209, 59, 0.55), transparent);
+            background-size: 640px 640px;
+            animation: snowFall 11s linear infinite;
             pointer-events: none;
             z-index: 1;
         }
 
-        @keyframes snow {
-            0% { background-position: 0 0; }
-            100% { background-position: 50px 650px; }
+        @keyframes snowFall {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(35px, 640px, 0); }
         }
 
-        /* 🎄 Головний контейнер */
+        /* Головна панель */
         .container {
-            background: var(--card-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            padding: 35px 25px;
-            border-radius: 28px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.9), 0 0 40px rgba(239, 68, 68, 0.15);
+            background: var(--panel-bg);
+            backdrop-filter: blur(22px) saturate(140%);
+            -webkit-backdrop-filter: blur(22px) saturate(140%);
+            padding: 36px 26px 28px;
+            border-radius: 26px;
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, 0.92),
+                0 0 0 1px var(--panel-border),
+                0 0 45px rgba(255, 42, 85, 0.14);
             text-align: center;
-            max-width: 440px;
+            max-width: 450px;
             width: 100%;
             position: relative;
             z-index: 2;
-            box-sizing: border-box;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-top: 2px solid var(--accent);
+            overflow: hidden;
         }
 
-        .garland {
-            font-size: 22px;
-            letter-spacing: 10px;
+        /* Неонова верхня лінія */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--crimson), var(--gold), var(--emerald), var(--ice), var(--crimson));
+            background-size: 200% 100%;
+            animation: borderFlow 6s linear infinite;
+        }
+
+        @keyframes borderFlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        .badge-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--ice);
+            background: rgba(125, 211, 252, 0.1);
+            border: 1px solid rgba(125, 211, 252, 0.25);
             margin-bottom: 10px;
-            user-select: none;
-            filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));
         }
 
         h2 {
-            margin: 0 0 15px 0;
-            font-size: 34px;
-            color: var(--accent);
-            text-shadow: 0 0 25px var(--accent-glow);
-            font-weight: 800;
+            margin: 0 0 18px 0;
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #ffffff 15%, #ff8fa3 55%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 18px rgba(255, 42, 85, 0.35));
         }
 
-        /* ⏳ Таймер */
+        /* Таймер до 28 грудня */
+        .timer-wrap {
+            background: rgba(3, 6, 15, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 18px;
+            padding: 14px 10px 12px;
+            margin-bottom: 24px;
+        }
+
+        .timer-caption {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #94a3b8;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
         .timer-box {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 8px;
-            background: rgba(2, 6, 23, 0.6);
-            padding: 12px;
-            border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            margin-bottom: 25px;
         }
 
         .timer-segment {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(255, 209, 59, 0.16);
+            border-radius: 12px;
+            padding: 9px 4px;
             display: flex;
             flex-direction: column;
             align-items: center;
         }
 
         .timer-val {
-            font-size: 20px;
-            font-weight: bold;
+            font-size: 22px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
             color: var(--gold);
-            text-shadow: 0 0 10px var(--gold-glow);
+            text-shadow: 0 0 14px var(--gold-glow);
+            line-height: 1.1;
         }
 
         .timer-label {
             font-size: 10px;
             color: #64748b;
             text-transform: uppercase;
-            margin-top: 2px;
+            letter-spacing: 0.8px;
+            margin-top: 4px;
+            font-weight: 700;
         }
 
         p {
             color: #94a3b8;
             font-size: 15px;
-            margin-bottom: 20px;
+            margin: 0 0 18px 0;
             line-height: 1.5;
         }
 
+        .input-group {
+            position: relative;
+            margin-bottom: 18px;
+        }
+
         input {
-            padding: 15px;
-            width: 85%;
+            width: 100%;
+            padding: 15px 18px;
             border-radius: 14px;
-            border: 2px solid #334155;
-            background: rgba(2, 6, 23, 0.8);
-            color: #fff;
+            border: 1.5px solid rgba(148, 163, 184, 0.25);
+            background: rgba(3, 6, 15, 0.88);
+            color: #ffffff;
             font-size: 16px;
-            margin-bottom: 20px;
+            font-weight: 600;
             text-align: center;
-            transition: all 0.3s;
+            transition: all 0.25s ease;
             outline: none;
         }
 
+        input::placeholder {
+            color: #475569;
+            font-weight: 500;
+        }
+
         input:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 20px var(--accent-glow);
+            border-color: var(--crimson);
+            box-shadow: 0 0 0 4px rgba(255, 42, 85, 0.16), 0 0 22px var(--crimson-glow);
+            background: rgba(6, 10, 22, 0.98);
         }
 
         button {
-            padding: 15px 28px;
-            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
-            color: white;
-            border: none;
-            border-radius: 14px;
-            font-size: 17px;
-            cursor: pointer;
-            font-weight: bold;
-            box-shadow: 0 8px 25px var(--accent-glow);
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             width: 100%;
+            padding: 15px 24px;
+            background: linear-gradient(135deg, #ff2a55 0%, #c81238 100%);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            box-shadow: 0 10px 26px var(--crimson-glow);
+            transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
         }
 
         button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 30px rgba(239, 68, 68, 0.8);
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+            box-shadow: 0 14px 32px rgba(255, 42, 85, 0.72);
+        }
+
+        button:active {
+            transform: translateY(0);
         }
 
         .magic-btn {
-            background: linear-gradient(135deg, #10b981 0%, #047857 100%);
-            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+            background: linear-gradient(135deg, #00e68a 0%, #059669 100%);
+            color: #03130c;
+            box-shadow: 0 10px 28px var(--emerald-glow);
         }
 
         .magic-btn:hover {
-            box-shadow: 0 12px 30px rgba(16, 185, 129, 0.7);
+            box-shadow: 0 14px 34px rgba(0, 230, 138, 0.65);
         }
 
         .admin-trigger {
-            background: transparent;
-            border: 1px solid #334155;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(148, 163, 184, 0.16);
             color: #64748b;
             box-shadow: none;
-            margin-top: 15px;
-            font-size: 13px;
-            padding: 8px;
+            margin-top: 14px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            padding: 10px 14px;
         }
 
         .admin-trigger:hover {
             transform: none;
-            border-color: #475569;
-            color: #94a3b8;
+            filter: none;
+            border-color: rgba(255, 209, 59, 0.35);
+            color: #cbd5e1;
             box-shadow: none;
         }
 
-        .hidden { display: none !important; }
+        .hidden {
+            display: none !important;
+        }
 
-        #final-name {
-            font-size: 38px;
-            color: var(--gold);
-            text-shadow: 0 0 25px var(--gold-glow);
-            display: block;
-            margin: 15px 0;
-            font-weight: 900;
+        #welcome-text {
+            color: #e2e8f0;
+            font-size: 18px;
+            margin-bottom: 22px;
         }
 
         #roulette-box {
-            font-size: 32px;
-            color: #94a3b8;
-            margin: 25px 0;
-            font-weight: bold;
-            min-height: 45px;
-            filter: blur(1px);
+            font-size: 30px;
+            font-weight: 900;
+            color: var(--ice);
+            text-shadow: 0 0 18px rgba(125, 211, 252, 0.45);
+            padding: 20px 12px;
+            margin: 18px 0 24px;
+            border-radius: 16px;
+            background: rgba(3, 6, 15, 0.75);
+            border: 1px solid rgba(125, 211, 252, 0.2);
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 0.5px;
         }
 
-        /* 🐍 Змійка */
-        #snake-canvas {
-            background: #020617;
-            border: 2px solid #334155;
-            border-radius: 12px;
-            margin: 15px auto;
+        .result-card {
+            background: linear-gradient(160deg, rgba(255, 209, 59, 0.1), rgba(15, 23, 42, 0.85));
+            border: 1px solid rgba(255, 209, 59, 0.35);
+            border-radius: 20px;
+            padding: 24px 16px;
+            box-shadow: inset 0 0 30px rgba(255, 209, 59, 0.08);
+        }
+
+        #final-name {
+            font-size: 36px;
+            color: var(--gold);
+            text-shadow: 0 0 24px var(--gold-glow);
             display: block;
+            margin: 10px 0 14px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            word-break: break-word;
+        }
+
+        /* Змійка в адмінці */
+        .admin-box {
+            text-align: center;
+        }
+
+        #snake-canvas {
+            background: #03060f;
+            border: 1.5px solid rgba(255, 209, 59, 0.3);
+            border-radius: 14px;
+            margin: 12px auto;
+            display: block;
+            box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.85);
+        }
+
+        .score-pill {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(255, 209, 59, 0.12);
+            border: 1px solid rgba(255, 209, 59, 0.28);
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 8px;
         }
 
         .snake-controls {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 5px;
-            max-width: 180px;
-            margin: 10px auto;
+            grid-template-columns: repeat(3, 54px);
+            justify-content: center;
+            gap: 6px;
+            margin: 10px auto 6px;
         }
 
         .snake-btn {
-            padding: 10px;
-            font-size: 14px;
-            background: #1e293b;
+            width: 54px;
+            height: 44px;
+            padding: 0;
+            font-size: 15px;
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.12);
             box-shadow: none;
+        }
+
+        .snake-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 12px rgba(125, 211, 252, 0.25);
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <div class="garland">🔴🟢🟡🔵🔴</div>
-        <h2>🎁 Таємний Санта</h2>
+        <div class="badge-tag">STEAM EDITION // SECRET SANTA</div>
+        <h2>Таємний Санта</h2>
 
-        <!-- Таймер зворотного відліку -->
-        <div class="timer-box">
-            <div class="timer-segment"><span id="d" class="timer-val">00</span><span class="timer-label">Днів</span></div>
-            <div class="timer-segment"><span id="h" class="timer-val">00</span><span class="timer-label">Год</span></div>
-            <div class="timer-segment"><span id="m" class="timer-val">00</span><span class="timer-label">Хв</span></div>
-            <div class="timer-segment"><span id="s" class="timer-val">00</span><span class="timer-label">Сек</span></div>
+        <!-- Таймер до 28 грудня -->
+        <div class="timer-wrap">
+            <div class="timer-caption">До відкриття доступу · 28 грудня</div>
+            <div class="timer-box">
+                <div class="timer-segment"><span id="d" class="timer-val">00</span><span class="timer-label">Днів</span></div>
+                <div class="timer-segment"><span id="h" class="timer-val">00</span><span class="timer-label">Год</span></div>
+                <div class="timer-segment"><span id="m" class="timer-val">00</span><span class="timer-label">Хв</span></div>
+                <div class="timer-segment"><span id="s" class="timer-val">00</span><span class="timer-label">Сек</span></div>
+            </div>
         </div>
-        
+
         <!-- Крок 1: Логін -->
         <div id="step-login">
-            <p>Введи свій точний нікнейм:</p>
-            <input type="text" id="username" placeholder="Твій нікнейм">
-            <button onclick="login()">Увійти</button>
-            <button class="admin-trigger" onclick="openAdminModal()">Панель Адміна ⚙️</button>
+            <p>Введи свій точний нікнейм, щоб перевірити доступ та витягнути ціль:</p>
+            <div class="input-group">
+                <input type="text" id="username" placeholder="Наприклад: M1nzor1" autocomplete="off">
+            </div>
+            <button onclick="login()">Увійти в систему</button>
+            <button class="admin-trigger" onclick="openAdminModal()">Панель Адміна</button>
         </div>
 
         <!-- Крок 2: Дія -->
         <div id="step-action" class="hidden">
             <p id="welcome-text"></p>
-            <button class="magic-btn" onclick="startRoulette()">Дізнатися підопічного 🎄</button>
+            <button class="magic-btn" onclick="startRoulette()">Запустити рандомайзер</button>
         </div>
 
         <!-- Крок 3: Рулетка -->
         <div id="step-roulette" class="hidden">
-            <p>Обираємо людину...</p>
+            <p>Підбираємо учасника...</p>
             <div id="roulette-box">...</div>
         </div>
 
         <!-- Крок 4: Результат -->
         <div id="step-result" class="hidden">
-            <p>🎉 Твоя ціль:</p>
-            <span id="final-name"></span>
-            <p style="font-size: 14px; color: #64748b;">Зроби подарунок анонімно! 🤫</p>
+            <div class="result-card">
+                <p style="margin-bottom: 4px; color: #cbd5e1; font-weight: 700;">Твій підопічний у Steam:</p>
+                <span id="final-name"></span>
+                <p style="font-size: 13px; color: #94a3b8; margin-bottom: 0;">Тримай інтригу та не пались у чаті.</p>
+            </div>
         </div>
 
         <!-- Адмін-панель -->
         <div id="step-admin" class="hidden">
-            <h3 style="color: var(--gold); margin-top:0;">⚙️ Панель Адміна</h3>
-            <p style="font-size: 13px;">Ланцюжок зашифровано. Тут можна відпочити та зіграти у Змійку!</p>
-            
-            <canvas id="snake-canvas" width="200" height="200"></canvas>
-            <div style="font-size: 14px; color: var(--gold); margin-bottom: 5px;">Рахунок: <span id="score">0</span></div>
-            
-            <div class="snake-controls">
-                <div></div>
-                <button class="snake-btn" onclick="setDir('UP')">▲</button>
-                <div></div>
-                <button class="snake-btn" onclick="setDir('LEFT')">◄</button>
-                <button class="snake-btn" onclick="setDir('DOWN')">▼</button>
-                <button class="snake-btn" onclick="setDir('RIGHT')">►</button>
-            </div>
+            <div class="admin-box">
+                <h3 style="color: var(--gold); margin: 0 0 8px 0; font-size: 20px;">Панель Адміна</h3>
+                <p style="font-size: 13px; margin-bottom: 10px;">Ланцюжок зашифровано. Таймер працює у штатному режимі.</p>
 
-            <button onclick="closeAdmin()" style="margin-top: 15px; background: #334155; box-shadow:none;">Вихід</button>
+                <div class="score-pill">Рахунок: <span id="score">0</span></div>
+                <canvas id="snake-canvas" width="200" height="200"></canvas>
+
+                <div class="snake-controls">
+                    <div></div>
+                    <button class="snake-btn" onclick="setDir('UP')">▲</button>
+                    <div></div>
+                    <button class="snake-btn" onclick="setDir('LEFT')">◄</button>
+                    <button class="snake-btn" onclick="setDir('DOWN')">▼</button>
+                    <button class="snake-btn" onclick="setDir('RIGHT')">►</button>
+                </div>
+
+                <button onclick="closeAdmin()" style="margin-top: 14px; background: rgba(30, 41, 59, 0.95); border: 1px solid rgba(255,255,255,0.12); box-shadow: none;">Назад</button>
+            </div>
         </div>
     </div>
 
     <script>
-        const participants = ["M1nzor1", "???", "Hero2x8camo", "Darik"];
-        const ADMIN_PASS = "1234"; // 🔑 Вкажи свій пароль для Адмінки
-        
-        // Змінений алгоритм генерації (Новий ланцюг)
-        const SECRET_SEED = 99887766; 
+        const participants = ["Darik", "???", "Hero2X8camo", "M1nzor1"];
+        const ADMIN_PASS = "1234";
+        const SECRET_SEED = 28122026;
 
         let currentUser = "";
         let finalPairs = {};
-        let isUnlocked = false; // 🔒 Перемикач для блокування входу до кінця таймера
+        let isUnlocked = false;
 
-        // Захищений генератор випадкових чисел
         function mulberry32(a) {
             return function() {
-              var t = a += 0x6D2B79F5;
-              t = Math.imul(t ^ t >>> 15, t | 1);
-              t ^= t + Math.imul(t ^ t >>> 7, t | 61);
-              return ((t ^ t >>> 14) >>> 0) / 4294967296;
-            }
+                var t = a += 0x6D2B79F5;
+                t = Math.imul(t ^ t >>> 15, t | 1);
+                t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+                return ((t ^ t >>> 14) >>> 0) / 4294967296;
+            };
         }
 
         function generatePairs() {
@@ -346,20 +502,13 @@
 
         finalPairs = generatePairs();
 
-        // ⏳ Таймер зворотного відліку до 31 Грудня
+        // Таймер до 28 грудня
         function updateTimer() {
             const now = new Date();
             const currentYear = now.getFullYear();
-            let targetDate = new Date(`December 31, ${currentYear} 23:59:59`);
-            
-            if (now > targetDate) {
-                targetDate = new Date(`December 31, ${currentYear + 1} 23:59:59`);
-            }
+            let targetDate = new Date(currentYear, 11, 28, 0, 0, 0); // 28 грудня поточного року, 00:00:00
 
-            const diff = targetDate - now;
-
-            // Якщо час вийшов (або менше/дорівнює нулю)
-            if (diff <= 0) {
+            if (now >= targetDate) {
                 isUnlocked = true;
                 document.getElementById("d").innerText = "00";
                 document.getElementById("h").innerText = "00";
@@ -368,62 +517,61 @@
                 return;
             }
 
-            isUnlocked = false; // Поки таймер йде — вхід заблоковано
+            isUnlocked = false;
+            const diff = targetDate - now;
 
             const days = Math.floor(diff / (1000 * 60 * 60 * 24));
             const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
             const minutes = Math.floor((diff / 1000 / 60) % 60);
             const seconds = Math.floor((diff / 1000) % 60);
 
-            document.getElementById("d").innerText = days < 10 ? '0' + days : days;
-            document.getElementById("h").innerText = hours < 10 ? '0' + hours : hours;
-            document.getElementById("m").innerText = minutes < 10 ? '0' + minutes : minutes;
-            document.getElementById("s").innerText = seconds < 10 ? '0' + seconds : seconds;
+            document.getElementById("d").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("h").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("m").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("s").innerText = seconds < 10 ? "0" + seconds : seconds;
         }
         setInterval(updateTimer, 1000);
         updateTimer();
 
-        // 🔑 Логіка входу
         function login() {
-            // Перевіряємо, чи закінчився таймер
             if (!isUnlocked) {
-                alert("⏳ Ще зарано! Таймер ще не закінчився, зачекай на настання свята.");
+                alert("Доступ відкриється лише після завершення таймера 28 грудня.");
                 return;
             }
 
             const inputVal = document.getElementById("username").value.trim();
             if (!participants.includes(inputVal)) {
-                alert("Такого нікнейму немає у списку!");
+                alert("Такого нікнейму немає у списку учасників.");
                 return;
             }
+
             currentUser = inputVal;
             document.getElementById("step-login").classList.add("hidden");
             document.getElementById("step-action").classList.remove("hidden");
-            document.getElementById("welcome-text").innerHTML = `Привіт, <b>${currentUser}</b>!`;
+            document.getElementById("welcome-text").innerHTML = `Вітаю, <strong style="color:#ffd13b;">${currentUser}</strong>. Тисни кнопку нижче.`;
         }
 
         function startRoulette() {
             document.getElementById("step-action").classList.add("hidden");
             document.getElementById("step-roulette").classList.remove("hidden");
 
-            let rouletteBox = document.getElementById("roulette-box");
-            let otherNames = participants.filter(n => n !== currentUser);
+            const rouletteBox = document.getElementById("roulette-box");
+            const otherNames = participants.filter(n => n !== currentUser);
             let counter = 0;
 
-            let spinInterval = setInterval(() => {
+            const spinInterval = setInterval(() => {
                 rouletteBox.innerText = otherNames[Math.floor(Math.random() * otherNames.length)];
                 counter++;
 
-                if (counter > 20) {
+                if (counter > 22) {
                     clearInterval(spinInterval);
                     document.getElementById("step-roulette").classList.add("hidden");
                     document.getElementById("step-result").classList.remove("hidden");
                     document.getElementById("final-name").innerText = finalPairs[currentUser];
                 }
-            }, 100);
+            }, 95);
         }
 
-        // ⚙️ Адмін панель
         function openAdminModal() {
             const pass = prompt("Введи пароль адміна:");
             if (pass === ADMIN_PASS) {
@@ -431,7 +579,7 @@
                 document.getElementById("step-admin").classList.remove("hidden");
                 initSnake();
             } else if (pass !== null) {
-                alert("Невірний пароль!");
+                alert("Невірний пароль.");
             }
         }
 
@@ -441,21 +589,21 @@
             clearInterval(gameInterval);
         }
 
-        // 🐍 Гра "Змійка"
+        // Гра "Змійка"
         let canvas, ctx, snake, food, dir, score, gameInterval;
 
         function initSnake() {
             canvas = document.getElementById("snake-canvas");
             ctx = canvas.getContext("2d");
-            snake = [{x: 100, y: 100}, {x: 90, y: 100}, {x: 80, y: 100}];
-            food = {x: 50, y: 50};
+            snake = [{ x: 100, y: 100 }, { x: 90, y: 100 }, { x: 80, y: 100 }];
+            food = { x: 50, y: 50 };
             dir = "RIGHT";
             score = 0;
             document.getElementById("score").innerText = score;
-            
-            if(gameInterval) clearInterval(gameInterval);
+
+            if (gameInterval) clearInterval(gameInterval);
             gameInterval = setInterval(gameLoop, 120);
-            
+
             document.removeEventListener("keydown", handleKey);
             document.addEventListener("keydown", handleKey);
         }
@@ -475,22 +623,24 @@
         }
 
         function gameLoop() {
-            let head = {...snake[0]};
+            let head = { ...snake[0] };
 
             if (dir === "LEFT") head.x -= 10;
             if (dir === "UP") head.y -= 10;
             if (dir === "RIGHT") head.x += 10;
             if (dir === "DOWN") head.y += 10;
 
-            // Зіткнення зі стінами або собою
-            if (head.x < 0 || head.x >= 200 || head.y < 0 || head.y >= 200 || snake.some(seg => seg.x === head.x && seg.y === head.y)) {
+            if (
+                head.x < 0 || head.x >= 200 ||
+                head.y < 0 || head.y >= 200 ||
+                snake.some(seg => seg.x === head.x && seg.y === head.y)
+            ) {
                 initSnake();
                 return;
             }
 
             snake.unshift(head);
 
-            // Поїдання їжі
             if (head.x === food.x && head.y === food.y) {
                 score += 10;
                 document.getElementById("score").innerText = score;
@@ -502,14 +652,13 @@
                 snake.pop();
             }
 
-            // Малювання
-            ctx.fillStyle = "#020617";
+            ctx.fillStyle = "#03060f";
             ctx.fillRect(0, 0, 200, 200);
 
-            ctx.fillStyle = "#ef4444";
+            ctx.fillStyle = "#ff2a55";
             ctx.fillRect(food.x, food.y, 10, 10);
 
-            ctx.fillStyle = "#10b981";
+            ctx.fillStyle = "#00e68a";
             snake.forEach(seg => ctx.fillRect(seg.x, seg.y, 9, 9));
         }
     </script>
