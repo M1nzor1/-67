@@ -99,7 +99,7 @@
             z-index: 2;
         }
 
-        /* Ялинки по боках */
+        /* Ялинки по бокам */
         .side-tree {
             position: fixed;
             bottom: 12px;
@@ -393,8 +393,9 @@
             border: 1.5px solid rgba(148, 163, 184, 0.25);
             background: rgba(3, 6, 15, 0.88);
             color: #ffffff;
-            font-size: 16px;
-            font-weight: 600;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 3px;
             text-align: center;
             transition: all 0.25s ease;
             outline: none;
@@ -404,6 +405,8 @@
         input::placeholder {
             color: #475569;
             font-weight: 500;
+            letter-spacing: 1px;
+            font-size: 14px;
         }
 
         input:focus {
@@ -474,7 +477,7 @@
 
         #welcome-text {
             color: #e2e8f0;
-            font-size: 18px;
+            font-size: 17px;
             margin-bottom: 22px;
         }
 
@@ -627,11 +630,11 @@
         </div>
 
         <div id="step-login">
-            <p>Введи свій точний нікнейм, щоб перевірити доступ та витягнути ціль:</p>
+            <p>Введи свій особистий код, який тобі скинули, щоб увійти та побачити ціль:</p>
             <div class="input-group">
-                <input type="text" id="username" placeholder="Наприклад: M1nzor1" autocomplete="off">
+                <input type="text" id="access-code" placeholder="Наприклад: 67845" autocomplete="off">
             </div>
-            <button onclick="login()">Увійти в систему</button>
+            <button onclick="login()">Увійти за кодом</button>
             <button class="admin-trigger" onclick="openAdminModal()">Панель Адміна</button>
         </div>
 
@@ -674,11 +677,20 @@
     </div>
 
     <script>
-        const participants = ["Darik", "???", "Hero2X8camo", "M1nzor1"];
+        // Особисті коди для кожного учасника (скидай кожному лише його код)
+        const accessCodes = {
+            "67845": "Darik",
+            "91420": "???",
+            "38291": "Hero2X8camo",
+            "50617": "M1nzor1"
+        };
+        const participants = Object.values(accessCodes);
         const ADMIN_PASS = "1234";
-        const SECRET_SEED = 251220261124; // Новий seed для нового перетасування
-        const STORAGE_PREFIX = "secretSantaRolled_v2_";
+        const SECRET_SEED = 251220261124;
+        const STORAGE_PREFIX = "secretSantaCodeRolled_v3_";
+
         let currentUser = "";
+        let currentCode = "";
         let finalPairs = {};
         let isUnlocked = false;
 
@@ -800,32 +812,33 @@
                 alert("Доступ відкриється 1 грудня о 15:13.");
                 return;
             }
-            const inputVal = document.getElementById("username").value.trim();
-            if (!participants.includes(inputVal)) {
-                alert("Такого нікнейму немає у списку учасників.");
+            const codeVal = document.getElementById("access-code").value.trim();
+            if (!Object.prototype.hasOwnProperty.call(accessCodes, codeVal)) {
+                alert("Невірний код доступу.");
                 return;
             }
-            currentUser = inputVal;
+
+            currentCode = codeVal;
+            currentUser = accessCodes[codeVal];
             document.getElementById("step-login").classList.add("hidden");
 
-            // Якщо користувач вже крутив — одразу показуємо його результат
-            const alreadyRolled = localStorage.getItem(STORAGE_PREFIX + currentUser);
+            const alreadyRolled = localStorage.getItem(STORAGE_PREFIX + currentCode);
             if (alreadyRolled === "true") {
                 document.getElementById("final-name").innerText = finalPairs[currentUser];
-                document.getElementById("result-note").innerText = "Ти вже крутив рандомайзер — ось твоя ціль.";
+                document.getElementById("result-note").innerText = `Код активовано для ${currentUser}. Ось твоя ціль.`;
                 document.getElementById("step-result").classList.remove("hidden");
                 return;
             }
 
             document.getElementById("step-action").classList.remove("hidden");
-            document.getElementById("welcome-text").innerHTML = `Вітаю, <strong style="color:#ffd13b;">${currentUser}</strong>. Тисни кнопку нижче (крутити можна лише 1 раз!).`;
+            document.getElementById("welcome-text").innerHTML = `Код прийнято, <strong style="color:#ffd13b;">${currentUser}</strong>. Тисни кнопку нижче (крутити можна лише 1 раз!).`;
         }
 
         function startRoulette() {
-            if (localStorage.getItem(STORAGE_PREFIX + currentUser) === "true") {
+            if (localStorage.getItem(STORAGE_PREFIX + currentCode) === "true") {
                 document.getElementById("step-action").classList.add("hidden");
                 document.getElementById("final-name").innerText = finalPairs[currentUser];
-                document.getElementById("result-note").innerText = "Ти вже крутив рандомайзер — ось твоя ціль.";
+                document.getElementById("result-note").innerText = `Код активовано для ${currentUser}. Ось твоя ціль.`;
                 document.getElementById("step-result").classList.remove("hidden");
                 return;
             }
@@ -840,8 +853,7 @@
                 counter++;
                 if (counter > 22) {
                     clearInterval(spinInterval);
-                    // Фіксуємо, що цей користувач уже використав свою спробу
-                    localStorage.setItem(STORAGE_PREFIX + currentUser, "true");
+                    localStorage.setItem(STORAGE_PREFIX + currentCode, "true");
                     document.getElementById("step-roulette").classList.add("hidden");
                     document.getElementById("final-name").innerText = finalPairs[currentUser];
                     document.getElementById("result-note").innerText = "Тримай інтригу та не пались у чаті.";
@@ -852,6 +864,7 @@
 
         function backToLogin() {
             document.getElementById("step-result").classList.add("hidden");
+            document.getElementById("access-code").value = "";
             document.getElementById("step-login").classList.remove("hidden");
         }
 
