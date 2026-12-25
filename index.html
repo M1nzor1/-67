@@ -395,7 +395,7 @@
             color: #ffffff;
             font-size: 18px;
             font-weight: 700;
-            letter-spacing: 3px;
+            letter-spacing: 2px;
             text-align: center;
             transition: all 0.25s ease;
             outline: none;
@@ -406,7 +406,7 @@
             color: #475569;
             font-weight: 500;
             letter-spacing: 1px;
-            font-size: 14px;
+            font-size: 13px;
         }
 
         input:focus {
@@ -630,9 +630,9 @@
         </div>
 
         <div id="step-login">
-            <p>Введи свій особистий код, який тобі скинули, щоб увійти та побачити ціль:</p>
+            <p>Введи свій секретний код, щоб перевірити доступ та дізнатися ціль:</p>
             <div class="input-group">
-                <input type="text" id="access-code" placeholder="Наприклад: 67845" autocomplete="off">
+                <input type="text" id="access-code" placeholder="Наприклад: 849203716" autocomplete="off">
             </div>
             <button onclick="login()">Увійти за кодом</button>
             <button class="admin-trigger" onclick="openAdminModal()">Панель Адміна</button>
@@ -677,17 +677,17 @@
     </div>
 
     <script>
-        // Особисті коди для кожного учасника (скидай кожному лише його код)
+        // Складні секретні коди для кожного учасника
         const accessCodes = {
-            "67845": "Darik",
-            "91420": "???",
-            "38291": "Hero2X8camo",
-            "50617": "M1nzor1"
+            "849203716": "Darik",
+            "305918472": "???",
+            "716492085": "Hero2X8camo",
+            "592847103": "M1nzor1"
         };
         const participants = Object.values(accessCodes);
         const ADMIN_PASS = "1234";
-        const SECRET_SEED = 251220261124;
-        const STORAGE_PREFIX = "secretSantaCodeRolled_v3_";
+        const SECRET_SEED = 948372615094; // Новий seed для свіжого перетасування
+        const STORAGE_PREFIX = "secretSantaCodeRolled_v4_";
 
         let currentUser = "";
         let currentCode = "";
