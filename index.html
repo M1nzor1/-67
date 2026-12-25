@@ -43,7 +43,7 @@
             overflow-x: hidden;
         }
 
-        /* Морозная сетка */
+        /* Морозна сітка */
         body::after {
             content: '';
             position: fixed;
@@ -58,7 +58,7 @@
             z-index: 0;
         }
 
-        /* Снегопад */
+        /* Снігопад */
         body::before {
             content: '';
             position: fixed;
@@ -82,7 +82,7 @@
             100% { transform: translate3d(32px, 620px, 0); }
         }
 
-        /* Снежный сугроб внизу */
+        /* Сніговий кучугур внизу */
         .snow-drift {
             position: fixed;
             left: -5%;
@@ -99,7 +99,7 @@
             z-index: 2;
         }
 
-        /* Ёлки по бокам */
+        /* Ялинки по боках */
         .side-tree {
             position: fixed;
             bottom: 12px;
@@ -212,7 +212,7 @@
             }
         }
 
-        /* Кнопка звука */
+        /* Кнопка звуку */
         #sound-toggle {
             position: fixed;
             top: 20px;
@@ -565,12 +565,11 @@
 </head>
 <body>
 
-    <!-- Закинь свій справжній .mp3 файл під назвою song.mp3 поруч з index.html -->
     <audio id="bg-music" loop preload="auto">
         <source src="song.mp3" type="audio/mpeg">
     </audio>
 
-    <!-- Ёлка слева -->
+    <!-- Ялинка зліва -->
     <div class="side-tree left" aria-hidden="true">
         <div class="tree-star"></div>
         <div class="tree-tier t1"></div>
@@ -586,7 +585,7 @@
         <div class="tree-snow-cap"></div>
     </div>
 
-    <!-- Ёлка справа -->
+    <!-- Ялинка справа -->
     <div class="side-tree right" aria-hidden="true">
         <div class="tree-star"></div>
         <div class="tree-tier t1"></div>
@@ -650,8 +649,9 @@
             <div class="result-card">
                 <p style="margin-bottom: 4px; color: #cbd5e1; font-weight: 700;">Твій підопічний у Steam:</p>
                 <span id="final-name"></span>
-                <p style="font-size: 13px; color: #94a3b8; margin-bottom: 0;">Тримай інтригу та не пались у чаті.</p>
+                <p id="result-note" style="font-size: 13px; color: #94a3b8; margin-bottom: 0;">Тримай інтригу та не пались у чаті.</p>
             </div>
+            <button onclick="backToLogin()" style="margin-top: 14px; background: rgba(30, 41, 59, 0.9); border: 1px solid rgba(255,255,255,0.12); box-shadow: none; font-size: 13px;">Назад</button>
         </div>
 
         <div id="step-admin" class="hidden">
@@ -676,7 +676,8 @@
     <script>
         const participants = ["Darik", "???", "Hero2X8camo", "M1nzor1"];
         const ADMIN_PASS = "1234";
-        const SECRET_SEED = 11220261513;
+        const SECRET_SEED = 251220261124; // Новий seed для нового перетасування
+        const STORAGE_PREFIX = "secretSantaRolled_v2_";
         let currentUser = "";
         let finalPairs = {};
         let isUnlocked = false;
@@ -806,11 +807,29 @@
             }
             currentUser = inputVal;
             document.getElementById("step-login").classList.add("hidden");
+
+            // Якщо користувач вже крутив — одразу показуємо його результат
+            const alreadyRolled = localStorage.getItem(STORAGE_PREFIX + currentUser);
+            if (alreadyRolled === "true") {
+                document.getElementById("final-name").innerText = finalPairs[currentUser];
+                document.getElementById("result-note").innerText = "Ти вже крутив рандомайзер — ось твоя ціль.";
+                document.getElementById("step-result").classList.remove("hidden");
+                return;
+            }
+
             document.getElementById("step-action").classList.remove("hidden");
-            document.getElementById("welcome-text").innerHTML = `Вітаю, <strong style="color:#ffd13b;">${currentUser}</strong>. Тисни кнопку нижче.`;
+            document.getElementById("welcome-text").innerHTML = `Вітаю, <strong style="color:#ffd13b;">${currentUser}</strong>. Тисни кнопку нижче (крутити можна лише 1 раз!).`;
         }
 
         function startRoulette() {
+            if (localStorage.getItem(STORAGE_PREFIX + currentUser) === "true") {
+                document.getElementById("step-action").classList.add("hidden");
+                document.getElementById("final-name").innerText = finalPairs[currentUser];
+                document.getElementById("result-note").innerText = "Ти вже крутив рандомайзер — ось твоя ціль.";
+                document.getElementById("step-result").classList.remove("hidden");
+                return;
+            }
+
             document.getElementById("step-action").classList.add("hidden");
             document.getElementById("step-roulette").classList.remove("hidden");
             const rouletteBox = document.getElementById("roulette-box");
@@ -821,11 +840,19 @@
                 counter++;
                 if (counter > 22) {
                     clearInterval(spinInterval);
+                    // Фіксуємо, що цей користувач уже використав свою спробу
+                    localStorage.setItem(STORAGE_PREFIX + currentUser, "true");
                     document.getElementById("step-roulette").classList.add("hidden");
-                    document.getElementById("step-result").classList.remove("hidden");
                     document.getElementById("final-name").innerText = finalPairs[currentUser];
+                    document.getElementById("result-note").innerText = "Тримай інтригу та не пались у чаті.";
+                    document.getElementById("step-result").classList.remove("hidden");
                 }
             }, 95);
+        }
+
+        function backToLogin() {
+            document.getElementById("step-result").classList.add("hidden");
+            document.getElementById("step-login").classList.remove("hidden");
         }
 
         function openAdminModal() {
